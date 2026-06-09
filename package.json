@@ -1,0 +1,59 @@
+{
+  "name": "@grovemotorco/nfs",
+  "version": "0.1.0",
+  "description": "Zero-dependency NFSv3 + MOUNT v3 server for Node. Mount a virtual filesystem on macOS or Linux without rpcbind.",
+  "keywords": [
+    "filesystem",
+    "mount",
+    "nfs",
+    "nfsv3",
+    "rfc1813",
+    "rfc5531"
+  ],
+  "homepage": "https://github.com/grovemotorco/nfs#readme",
+  "bugs": {
+    "url": "https://github.com/grovemotorco/nfs/issues"
+  },
+  "license": "MIT",
+  "author": "Grove Motor Co",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/grovemotorco/nfs.git"
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE"
+  ],
+  "type": "module",
+  "exports": {
+    ".": "./dist/index.mjs",
+    "./package.json": "./package.json"
+  },
+  "scripts": {
+    "build": "vp pack",
+    "dev": "vp pack --watch",
+    "test": "vp test",
+    "test:integration": "NFS_INTEGRATION=1 vp test tests/integration",
+    "test:pjdfstest": "NFS_INTEGRATION=1 NFS_PJDFSTEST=1 vp test tests/compliance/pjdfstest.test.ts",
+    "check": "vp check",
+    "bench": "node bench/run.ts",
+    "bench:json": "node bench/run.ts --json .bench-results/nfs-rpc.json",
+    "test:bench": "vp test bench",
+    "prepublishOnly": "vp run build",
+    "example:serve": "node examples/serve.ts",
+    "example:mount": "node examples/mount.ts",
+    "example:memfs": "node examples/memfs.ts"
+  },
+  "devDependencies": {
+    "@changesets/cli": "^2.30.0",
+    "@types/node": "^25.6.0",
+    "@typescript/native-preview": "7.0.0-dev.20260410.1",
+    "typescript": "^6.0.2",
+    "vite-plus": "^0.1.16",
+    "vitest": "npm:@voidzero-dev/vite-plus-test@latest"
+  },
+  "engines": {
+    "node": ">=25"
+  }
+}

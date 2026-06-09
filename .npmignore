@@ -1,0 +1,12 @@
+src/
+tests/
+examples/
+bench/
+.bench-results/
+.github/
+.changeset/
+tsconfig.json
+tsconfig.build.json
+vite.config.ts
+vitest.config.ts
+.gitignore
